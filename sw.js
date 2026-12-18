@@ -1,6 +1,6 @@
 /* Service worker : garde l'app en cache pour qu'elle marche sans réseau.
    Après chaque modification publiée, change VERSION pour forcer la mise à jour. */
-const VERSION = 'trois-verres-v1';
+const VERSION = 'trois-verres-v2';
 const ASSETS = [
   './',
   'index.html',

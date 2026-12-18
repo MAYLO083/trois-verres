@@ -1,7 +1,7 @@
 # Trois Verres — la roulette de soirée
 
 Web app à installer sur l'écran d'accueil de l'iPhone pour animer la « roulette des verres » entre amis.
-Le maître du jeu reste sobre, prépare les verres et tient l'app ; les deux joueurs boivent.
+Le maître du jeu reste sobre, prépare les verres et tient l'app. On joue à deux, ou de 3 à 10 en duels tournants.
 
 ## Le principe
 
@@ -27,6 +27,18 @@ Pratique en soirée :
 - **Joueurs récents** : touche un prénom pour le remettre, avec son nombre de défaites.
 - **Revanche** en un tap ; le perdant choisit en premier.
 - Fonctionne **hors-ligne** une fois ouverte une première fois.
+
+## Deux modes de jeu
+
+- **Duel** : deux joueurs, rouge contre noir, à chaque tour. C'est le mode d'origine.
+- **À plusieurs** : de 3 à 10 joueurs, avec les mêmes règles et les mêmes cartes.
+  À chaque tour, deux joueurs s'affrontent avec les trois verres. L'app choisit le duel
+  pour que chacun joue autant que les autres, sans répéter deux fois de suite le même duel.
+  Avant de tirer la carte, touche un nom pour changer de joueur, ou « Au hasard » pour un autre duel.
+  Tout le monde garde ses points jusqu'à la fin : le premier à atteindre le score limite perd.
+  Le tableau du haut montre tous les scores ; le duel en cours est entouré d'or.
+
+Le mode se choisit sur l'écran d'accueil, au-dessus des prénoms.
 
 ## Mettre l'app en ligne avec GitHub Pages
 

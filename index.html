@@ -43,9 +43,20 @@
   <form id="setupForm" autocomplete="off">
     <section class="panel">
       <h2>Les joueurs</h2>
-      <label class="pl"><span class="chip rouge" id="c0">R</span><input id="n0" maxlength="14" placeholder="Joueur rouge" enterkeyhint="next" aria-label="Nom du joueur rouge" autocapitalize="words" spellcheck="false"></label>
-      <div class="vs">contre</div>
-      <label class="pl"><span class="chip noir" id="c1">N</span><input id="n1" maxlength="14" placeholder="Joueur noir" enterkeyhint="go" aria-label="Nom du joueur noir" autocapitalize="words" spellcheck="false"></label>
+      <div class="seg" id="modeSeg" role="radiogroup" aria-label="Mode de jeu">
+        <button type="button" role="radio" aria-checked="true" data-act="mode" data-m="duel">Duel</button>
+        <button type="button" role="radio" aria-checked="false" data-act="mode" data-m="multi">À plusieurs</button>
+      </div>
+      <p class="hint" id="modeHint">Deux joueurs face à face à chaque tour.</p>
+      <div id="duelBox" class="pbox">
+        <label class="pl"><span class="chip rouge" id="c0">R</span><input id="n0" maxlength="14" placeholder="Joueur rouge" enterkeyhint="next" aria-label="Nom du joueur rouge" autocapitalize="words" spellcheck="false"></label>
+        <div class="vs">contre</div>
+        <label class="pl"><span class="chip noir" id="c1">N</span><input id="n1" maxlength="14" placeholder="Joueur noir" enterkeyhint="go" aria-label="Nom du joueur noir" autocapitalize="words" spellcheck="false"></label>
+      </div>
+      <div id="multiBox" class="pbox" hidden>
+        <div id="mlist"></div>
+        <button type="button" class="addp" id="addp" data-act="addp">Ajouter un joueur</button>
+      </div>
       <div id="recent"></div>
     </section>
 

@@ -46,6 +46,15 @@ h1,h2,h3{font-weight:400;margin:0}
 .pl input{flex:1;height:44px;background:transparent;border:0;outline:none;color:var(--ivory);font:600 19px var(--sans)}
 .pl input::placeholder{color:rgba(247,240,220,.4)}
 .vs{text-align:center;font:italic 400 17px var(--display);color:var(--gold);margin:6px 0}
+#modeSeg+.hint{margin:6px 2px 12px}
+#mlist{display:flex;flex-direction:column;gap:8px}
+#mlist .pl{padding:4px 6px 4px 10px;gap:10px}
+#mlist .pl input{height:42px;font-size:18px}
+#mlist .chip{width:34px;height:34px;font-size:15px}
+.rm{width:44px;height:40px;flex:none;border:0;border-radius:12px;background:rgba(255,255,255,.06);color:var(--muted);font-size:22px;line-height:1}
+.rm:disabled{opacity:.2}
+.addp{width:100%;min-height:48px;margin-top:10px;border-radius:16px;border:1.5px dashed var(--line);background:transparent;color:var(--gold);font-weight:700;font-size:16px}
+.addp:disabled{opacity:.45}
 .flabel{font-weight:700;font-size:15px;margin:14px 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .rc{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:rgba(0,0,0,.22);font-weight:600;font-size:15px}
@@ -88,7 +97,19 @@ h1,h2,h3{font-weight:400;margin:0}
 .chip{--c:var(--red);display:inline-grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;
   background:var(--c);color:#fff;font:400 18px/1 var(--display);border:3px dashed rgba(255,255,255,.9);
   box-shadow:0 0 0 2px var(--c),0 3px 8px rgba(0,0,0,.45)}
-.chip.noir{--c:var(--noir);border-color:var(--gold);color:var(--gold)}
+/* couleurs de jetons de casino : rouge et noir en duel, puis une par joueur à plusieurs */
+.chip.k0,.chip.rouge{--c:var(--red)}
+.chip.k1,.chip.noir{--c:var(--noir);border-color:var(--gold);color:var(--gold)}
+.chip.k2{--c:#1d5fc4}
+.chip.k3{--c:#16a06a}
+.chip.k4{--c:#6d3fb0}
+.chip.k5{--c:#e2761b}
+.chip.k6{--c:#f2ede0;color:var(--ink);border-color:var(--red)}
+.chip.k7{--c:#d64d8c}
+.chip.k8{--c:#e8c36a;color:var(--ink);border-color:#fff8e0}
+.chip.k9{--c:#7a4a2c;border-color:var(--gold);color:var(--gold)}
+.chip.xs{width:22px;height:22px;font-size:13px;border-width:2px;box-shadow:0 0 0 1.5px var(--c)}
+.chip.md{width:50px;height:50px;font-size:23px;border-width:3px}
 .chip.sm{width:28px;height:28px;font-size:13px;border-width:2px;box-shadow:0 0 0 1.5px var(--c)}
 .chip.xl{width:84px;height:84px;font-size:38px;border-width:5px;box-shadow:0 0 0 4px var(--c),0 10px 26px rgba(0,0,0,.5)}
 
@@ -118,6 +139,31 @@ h1,h2,h3{font-weight:400;margin:0}
 .pb.hit{animation:hit .55s ease-out}
 .float{position:absolute;right:12px;top:38px;font:400 32px/1 var(--display);color:var(--water);pointer-events:none;animation:floatUp 1.3s ease-out forwards;text-shadow:0 2px 10px rgba(0,0,0,.5)}
 .float.alc{color:var(--amber)}
+
+/* tableau à plusieurs : une tuile par joueur, le duel en cours en or */
+.board.multi{grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:6px}
+.pb.t{padding:6px 7px 7px;border-radius:14px;transition:opacity .3s,border-color .3s,box-shadow .3s}
+.pb.t .t-h{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.pb.t .num{font:400 24px/1 var(--display);font-variant-numeric:lining-nums tabular-nums}
+.pb.t .pn{display:block;margin-top:3px;font-size:13px;font-weight:600}
+.pb.t .bar{height:4px;margin-top:5px}
+.board.has-duo .pb.t{opacity:.55}
+.board.has-duo .pb.t.on{opacity:1;border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold),0 6px 16px rgba(0,0,0,.35)}
+.pb.t .float{font-size:22px;top:4px;right:6px}
+
+/* duel du prochain tour */
+.duelwrap{width:100%}
+.duel{display:flex;align-items:center;gap:8px;width:100%}
+.ds{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px 8px;border-radius:18px;border:1.5px dashed var(--line);background:rgba(0,0,0,.22);transition:transform .15s}
+.ds b{font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds small{color:var(--muted);font-size:13px}
+.ds:active{transform:scale(.96)}
+.duel .vs{margin:0;flex:none;font-size:19px}
+.duel-act{display:flex;align-items:center;justify-content:center;gap:4px 10px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.duel-act .link{padding:4px;min-height:40px}
+.table.m{justify-content:flex-start;gap:12px}
+.table.m .deck{height:min(230px,26dvh)}
+.last .ln{max-width:9ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .stage{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:8px 2px 14px;display:flex;flex-direction:column;scrollbar-width:none}
 .stage::-webkit-scrollbar{display:none}
@@ -280,6 +326,13 @@ h1,h2,h3{font-weight:400;margin:0}
 .lstats b{font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lstats span:not(.chip){font:400 26px/1.1 var(--display)}
 .lstats small{font-size:13px;color:#5b5145}
+.lrank{list-style:none;margin:0 0 14px;padding:0;max-height:38vh;overflow-y:auto;text-align:left;border-top:1px solid rgba(31,26,20,.12)}
+.lrank li{display:flex;align-items:center;gap:8px;padding:4px;border-bottom:1px solid rgba(31,26,20,.12)}
+.lrank .rk{width:20px;flex:none;text-align:center;font:400 17px var(--display);color:#7a6a50}
+.lrank b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrank small{color:#5b5145;font-size:13px}
+.lrank em{min-width:28px;text-align:right;font:400 22px/1 var(--display)}
+.lrank .lost,.lrank .lost .rk{color:var(--red)}
 .lose .ghost{margin-top:10px;color:var(--ink);border-color:rgba(31,26,20,.35)}
 .lose .link{color:#7a5a17}
 
@@ -295,6 +348,8 @@ h1,h2,h3{font-weight:400;margin:0}
   border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.22);font-weight:600;font-size:16px;text-align:left}
 .mlist button small{color:var(--muted);font-weight:500;font-size:14px}
 .mlist .bad{color:#ff9eab}
+.mlist .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mlist .cur{border-color:var(--gold);background:rgba(232,195,106,.16)}
 .mlist button:disabled{opacity:.35}
 .hrow{background:rgba(0,0,0,.22);border:1px solid rgba(232,195,106,.18);border-radius:16px;padding:10px 12px;margin-bottom:8px}
 .hh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -375,4 +430,15 @@ h1,h2,h3{font-weight:400;margin:0}
   .pk-g{margin-top:6px}
   .gl{padding:6px 4px 4px}
   .gl .glass{width:32px}
+  /* à plusieurs */
+  .pb.t{padding:4px 6px 5px}
+  .pb.t .num{font-size:20px}
+  .pb.t .pn{margin-top:1px}
+  .board.multi ~ .stage .gl span{display:none}
+  .board.multi ~ .stage .ph-prep .glasses .glass{width:34px}
+  .table.m .deck{height:min(200px,22dvh)}
+  .table.m .last,.table.m .lead{display:none}
+  .ds{padding:6px 4px}
+  .chip.md{width:40px;height:40px;font-size:18px}
+  .lrank{max-height:24vh}
 }
