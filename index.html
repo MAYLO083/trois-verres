@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trois Verres</title>
+<meta name="claude:search" content="Trois Verres est un jeu de soirée pour téléphone, inspiré de la roulette des verres : à chaque tour une carte neutre, bonus, malus ou chaos est tirée, l'app annonce combien de verres d'alcool et d'eau préparer, puis le maître du jeu touche le verre bu par chaque joueur pour compter les points. Le premier à atteindre le score limite perd. Ambiance tapis de roulette vert, or, rouge et noir, avec cartes qui se retournent et verres animés.">
+<meta name="description" content="La roulette de soirée : un ou deux verres d'alcool, le reste d'eau. Le maître du jeu prépare, l'app compte les points.">
+<meta name="theme-color" content="#0b4a31">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="3 Verres">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Dégradés et découpe partagés par tous les verres -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-alc" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd36e"/><stop offset="1" stop-color="#c4600e"/>
+    </linearGradient>
+    <linearGradient id="g-eau" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eaf8ff"/><stop offset="1" stop-color="#78bfe9"/>
+    </linearGradient>
+    <clipPath id="gclip"><path d="M11 9 L49 9 L44.7 72 Q44.4 74.5 42 74.5 L18 74.5 Q15.6 74.5 15.3 72 Z"/></clipPath>
+  </defs>
+</svg>
+
+<!-- Écran d'accueil -->
+<section id="setup" class="screen" hidden>
+  <header class="brand">
+    <div id="logo" class="logo" aria-hidden="true"></div>
+    <h1>Trois Verres</h1>
+    <p>La roulette de soirée : un verre d'alcool et deux d'eau… ou l'inverse.</p>
+  </header>
+
+  <form id="setupForm" autocomplete="off">
+    <section class="panel">
+      <h2>Les joueurs</h2>
+      <label class="pl"><span class="chip rouge" id="c0">R</span><input id="n0" maxlength="14" placeholder="Joueur rouge" enterkeyhint="next" aria-label="Nom du joueur rouge" autocapitalize="words" spellcheck="false"></label>
+      <div class="vs">contre</div>
+      <label class="pl"><span class="chip noir" id="c1">N</span><input id="n1" maxlength="14" placeholder="Joueur noir" enterkeyhint="go" aria-label="Nom du joueur noir" autocapitalize="words" spellcheck="false"></label>
+      <div id="recent"></div>
+    </section>
+
+    <section class="panel">
+      <h2>La partie</h2>
+      <div id="setupSettings" class="settings"></div>
+    </section>
+
+    <div class="sticky">
+      <button class="cta" type="submit">Lancer la partie</button>
+    </div>
+    <button class="link center" type="button" data-act="rules">Règles et liste des cartes</button>
+  </form>
+</section>
+
+<!-- Écran de jeu -->
+<section id="game" class="screen" hidden>
+  <header class="top">
+    <button class="ib" type="button" data-act="menu" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="tc">
+      <div id="roundLbl" class="round-lbl"></div>
+      <div id="steps" class="steps3"></div>
+    </div>
+    <button class="ib" type="button" id="undoBtn" data-act="undo" aria-label="Annuler le dernier tour">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+    </button>
+  </header>
+  <div id="board" class="board"></div>
+  <main id="stage" class="stage"></main>
+  <div id="ctaZone" class="cta-zone"><button id="cta" class="cta" type="button"></button></div>
+</section>
+
+<div id="over" class="overlay" hidden></div>
+<div id="sheet" class="sheet" hidden></div>
+<div id="ask" class="ask" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
